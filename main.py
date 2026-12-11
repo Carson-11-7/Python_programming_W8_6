@@ -1,5 +1,4 @@
-import A8_T6_L
-ib as lib
+import A8_T6_Lib as lib
 import template as temp
 from svgwrite import Drawing
 
