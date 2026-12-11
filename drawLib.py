@@ -2,38 +2,17 @@ from svgwrite import Drawing
 from svgwrite.shapes import Rect, Circle
 
 
-def drawSquare(PDwg: Drawing) -> None:
-    print("Insert square")
-    left_pos = int(input("- Left edge position: "))
-    top_pos = int(input("- Top edge position: "))
-    length_side = int(input("- Side length: "))
-    fill = input("- Fill color: ")
-    stroke = input("- Stroke color: ")
-    PDwg.add(Rect(insert=(left_pos, top_pos), size=(length_side, length_side), fill=fill, stroke=stroke))
+def drawSquare(dwg: Drawing, left: int, top: int, sideLength: int, color: str, strokeColor: str) -> None:
+    dwg.add(Rect(insert=(left, top), size=(sideLength, sideLength), fill=color, stroke=strokeColor))
     return None
 
 
-def drawCircle(PDwg: Drawing) -> None:
-    print("Insert circle")
-    x_coord = int(input("- Center X coord: "))
-    y_coord = int(input("- Center Y coord: "))
-    radius = int(input("- Radius: "))
-    fill = input("- Fill color: ")
-    stroke = input("- Stroke color: ")
-    PDwg.add(Circle(center=(x_coord, y_coord), r=radius, fill=fill, stroke=stroke))
+def drawCircle(dwg: Drawing, centerX: int, centerY: int, radius: int, color: str, stroke: str) -> None:
+    dwg.add(Circle(center=(centerX, centerY), r=radius, fill=color, stroke=stroke))
     return None
 
 
-def saveSvg(PDwg: Drawing) -> None:
-    filename = input("Insert filename: ")
-    print('Saving file to "{}"'.format(filename))
-    proceed = input("Proceed (y/n)?: ")
-    if proceed.lower() == "y":
-        PDwg.filename = filename
-        PDwg.save(pretty=True, indent=2)
-        print("Vector saved successfully!")
-    elif proceed.lower() == "n":
-        print("Vector saving cancelled!")
-    else:
-        print("Unknown choice!")
+def saveSvg(dwg: Drawing, filename: str) -> None:
+    dwg.filename = filename
+    dwg.save(pretty=True, indent=2)
     return None
