@@ -1,4 +1,4 @@
-import A8_T6_Lib as lib
+import loginLib as lib
 import template as temp
 from svgwrite import Drawing
 
