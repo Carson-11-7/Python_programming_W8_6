@@ -21,11 +21,32 @@ def main() -> None:
         show_choices()
         choice = ask_choice()
         if choice == 1:
-            lib.drawSquare(dwg)
+            print("Insert square")
+            left = int(input("- Left edge position: "))
+            top = int(input("- Top edge position: "))
+            side = int(input("- Side length: "))
+            color = input("- Fill color: ")
+            stroke = input("- Stroke color: ")
+            lib.drawSquare(dwg, left, top, side, color, stroke)
         elif choice == 2:
-            lib.drawCircle(dwg)
+            print("Insert circle")
+            x = int(input("- Center X coord: "))
+            y = int(input("- Center Y coord: "))
+            radius = int(input("- Radius: "))
+            color = input("- Fill color: ")
+            stroke = input("- Stroke color: ")
+            lib.drawCircle(dwg, x, y, radius, color, stroke)
         elif choice == 3:
-            lib.saveSvg(dwg)
+            filename = input("Insert filename: ")
+            print('Saving file to "{}"'.format(filename))
+            proceed = input("Proceed (y/n)?: ").lower()
+            if proceed == "y":
+                lib.saveSvg(dwg, filename)
+                print("Vector saved successfully!")
+            elif proceed == "n":
+                print("Vector saving cancelled!")
+            else:
+                print("Unknown choice!")
         elif choice == 0:
             print("Exiting program.")
             print()
